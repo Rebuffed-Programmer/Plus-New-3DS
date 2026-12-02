@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=400, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Plus+ New 3DS</title>
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html, body {
+  width: 100%;
+  max-width: 400px;
+  min-height: 100%;
+  background: #0d0f10;
+  color: #e0e0e0;
+  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+  padding-bottom: 46px;
+}
+.topbar {
+  background: #14181a;
+  border-bottom: 1px solid #262d30;
+  padding: 6px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.brand {
+  font-size: 15px;
+  font-weight: bold;
+  color: #ffffff;
+  letter-spacing: 0.5px;
+}
+.brand span {
+  color: #48c948;
+}
+.badge-3ds {
+  font-size: 9px;
+  font-weight: bold;
+  color: #0d0f10;
+  background: #48c948;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+.roleta-box {
+  margin: 8px;
+  background: #171c1f;
+  border: 1px solid #2b3337;
+  border-radius: 6px;
+  padding: 8px;
+}
+.roleta-tag {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: bold;
+  color: #48c948;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.roleta-img {
+  display: block;
+  width: 100%;
+  height: 112px;
+  object-fit: cover;
+  border-radius: 4px;
+  background: #000;
+  margin-bottom: 6px;
+}
+.roleta-title {
+  font-size: 13px;
+  font-weight: bold;
+  color: #fff;
+  margin-bottom: 3px;
+}
+.roleta-meta {
+  font-size: 10px;
+  color: #9aa0a6;
+  margin-bottom: 5px;
+}
+.roleta-desc {
+  font-size: 11px;
+  color: #c4c9ce;
+  line-height: 1.35;
+  margin-bottom: 7px;
+}
+.roleta-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+.btn-n3ds {
+  background: #48c948;
+  color: #0d0f10;
+  border: none;
+  border-radius: 4px;
+  padding: 6px 8px;
+  font-size: 11px;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn-sec {
+  background: #22282c;
+  color: #ffffff;
+  border: 1px solid #343d42;
+  border-radius: 4px;
+  padding: 5px 7px;
+  font-size: 10px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.roleta-dots {
+  font-size: 10px;
+  color: #9aa0a6;
+  font-weight: bold;
+}
+.sec-wrap {
+  margin: 8px;
+}
+.sec-title {
+  font-size: 12px;
+  font-weight: bold;
+  color: #ffffff;
+  border-left: 3px solid #48c948;
+  padding-left: 6px;
+  margin-bottom: 6px;
+}
+.grid-3ds {
+  display: block;
+}
+.card-3ds {
+  background: #171c1f;
+  border: 1px solid #262d30;
+  border-radius: 5px;
+  padding: 6px;
+  margin-bottom: 7px;
+}
+.card-3ds img {
+  display: block;
+  width: 100%;
+  height: 108px;
+  object-fit: cover;
+  border-radius: 4px;
+  background: #000;
+  margin-bottom: 5px;
+}
+.card-title {
+  font-size: 12px;
+  font-weight: bold;
+  color: #fff;
+  margin-bottom: 2px;
+}
+.card-meta {
+  font-size: 10px;
+  color: #9aa0a6;
+  margin-bottom: 5px;
+}
+.card-btns {
+  display: flex;
+  gap: 6px;
+}
+.status-msg {
+  font-size: 10px;
+  color: #9aa0a6;
+  padding: 4px 0;
+}
+.nav-3ds {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #14181a;
+  border-top: 1px solid #262d30;
+  display: flex;
+  justify-content: space-around;
+  padding: 5px 4px;
+  z-index: 500;
+}
+.nav-3ds button {
+  background: #1e2427;
+  color: #e0e0e0;
+  border: 1px solid #2f383d;
+  border-radius: 4px;
+  padding: 5px 6px;
+  font-size: 10px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.nav-3ds button.active {
+  background: #48c948;
+  color: #0d0f10;
+  border-color: #48c948;
+}
+.modal-3ds {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.94);
+  z-index: 900;
+  padding: 8px;
+  overflow-y: auto;
+}
+.modal-box {
+  background: #171c1f;
+  border: 1px solid #333c40;
+  border-radius: 6px;
+  padding: 8px;
+  max-width: 384px;
+  margin: 0 auto;
+}
+.modal-box img {
+  display: block;
+  width: 100%;
+  height: 112px;
+  object-fit: cover;
+  border-radius: 4px;
+  margin-bottom: 6px;
+}
+.modal-box h3 {
+  font-size: 14px;
+  color: #fff;
+  margin-bottom: 4px;
+}
+.modal-box p {
+  font-size: 11px;
+  color: #c4c9ce;
+  line-height: 1.35;
+  margin-bottom: 8px;
+}
+.player-frame {
+  display: block;
+  width: 100%;
+  height: 195px;
+  border: 0;
+  background: #000;
+  margin-bottom: 8px;
+}
+.block-box {
+  max-width: 384px;
+  margin: 24px auto;
+  background: #171c1f;
+  border: 1px solid #2b3337;
+  border-radius: 6px;
+  padding: 12px;
+  text-align: center;
+}
+.block-box h2 {
+  font-size: 15px;
+  color: #fff;
+  margin-bottom: 6px;
+}
+.block-box p {
+  font-size: 11px;
+  color: #9aa0a6;
+  line-height: 1.4;
+}
+</style>
+</head>
+<body>
+
+<div id="gateScreen" class="block-box" style="display:none;">
+  <h2>Plus+ <span>New 3DS</span></h2>
+  <p>Esta versao foi otimizada exclusivamente para o navegador do New Nintendo 3DS (400x240).</p>
+</div>
+
+<div id="appRoot">
+  <header class="topbar">
+    <div class="brand">Plus<span>+</span></div>
+    <span class="badge-3ds">NEW 3DS</span>
+  </header>
+
+  <section class="roleta-box" id="roletaBox">
+    <span class="roleta-tag" id="roletaTag">ANUNCIO / DESTAQUE</span>
+    <img id="roletaImg" class="roleta-img" src="https://i.postimg.cc/dVLGLhCg/IMG-9654.jpg" alt="Destaque">
+    <div id="roletaTitle" class="roleta-title">Carregando...</div>
+    <div id="roletaMeta" class="roleta-meta"></div>
+    <p id="roletaDesc" class="roleta-desc"></p>
+    <div class="roleta-actions">
+      <button type="button" class="btn-sec" id="btnRoletaPrev">&lt; Ant</button>
+      <span class="roleta-dots" id="roletaCounter">1/4</span>
+      <button type="button" class="btn-sec" id="btnRoletaNext">Prox &gt;</button>
+      <a id="roletaCtaLink" class="btn-n3ds" href="#abrir" target="_blank" rel="noopener">Abrir</a>
+    </div>
+  </section>
+
+  <section class="sec-wrap" id="secPlaylists">
+    <h2 class="sec-title">Playlists e Canais YouTube</h2>
+    <div class="grid-3ds" id="gridPlaylists"></div>
+  </section>
+
+  <section class="sec-wrap" id="secClassix">
+    <h2 class="sec-title">Canal Classix (YouTube)</h2>
+    <div id="classixStatus" class="status-msg">Carregando videos do canal Classix...</div>
+    <div class="grid-3ds" id="gridClassix"></div>
+    <button type="button" class="btn-sec" id="btnMoreClassix" style="display:none; margin-top:6px;">Carregar mais</button>
+  </section>
+
+  <section class="sec-wrap" id="secLista" style="display:none;">
+    <h2 class="sec-title">Minha Lista (3DS)</h2>
+    <div class="grid-3ds" id="gridLista"></div>
+  </section>
+</div>
+
+<div id="detailModal" class="modal-3ds">
+  <div class="modal-box">
+    <img id="modalThumb" src="" alt="Capa">
+    <h3 id="modalTitle"></h3>
+    <p id="modalDesc"></p>
+    <div class="card-btns">
+      <button type="button" class="btn-n3ds" id="btnPlayModal">Assistir</button>
+      <button type="button" class="btn-sec" id="btnCloseModal">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<div id="playerModal" class="modal-3ds">
+  <div class="modal-box">
+    <h3 id="playerTitle">Reproduzindo</h3>
+    <iframe id="playerFrame" class="player-frame" src="" allow="autoplay; fullscreen" allowfullscreen></iframe>
+    <button type="button" class="btn-sec" id="btnClosePlayer">Voltar</button>
+  </div>
+</div>
+
+<nav class="nav-3ds" id="bottomNav3ds">
+  <button type="button" id="navHome" class="active">Inicio</button>
+  <button type="button" id="navClassix">Classix</button>
+  <button type="button" id="navLista">Lista</button>
+</nav>
+
+<script>
+(function () {
+  var ua = navigator.userAgent || "";
+  var isNew3DS = /New Nintendo 3DS/i.test(ua);
+  var allowPreviewParam = /[?&]n3ds=1(?:&|$)/.test(location.search || "");
+
+  if (!isNew3DS && !allowPreviewParam) {
+    document.getElementById("appRoot").style.display = "none";
+    document.getElementById("bottomNav3ds").style.display = "none";
+    document.getElementById("gateScreen").style.display = "block";
+    return;
+  }
+
+  var YT_API_KEY = "AIzaSyBV8Ps8L0grv5yT-tDOFO41dC7kLDpVm_Y";
+  var CLASSIX_HANDLE = "classixapp";
+
+  var youtubeCatalog = [
+    {
+      id: "yt-live-1",
+      title: "Sherlock Holmes TV",
+      meta: "Playlist YouTube",
+      desc: "Episodios classicos de Sherlock Holmes no YouTube.",
+      thumb: "https://i.postimg.cc/8kh3CsWs/Sherlock-holmes.jpg",
+      embedUrl: "https://www.youtube.com/embed/videoseries?list=PLi5s3-YiYzfeeWaEnMipyO_V0wMNI_voF&rel=0"
+    },
+    {
+      id: "yt-live-2",
+      title: "Betty Boop",
+      meta: "Video YouTube",
+      desc: "Animacao classica da Betty Boop.",
+      thumb: "https://i.postimg.cc/HWQKLj5J/Betty-boop.jpg",
+      embedUrl: "https://www.youtube.com/embed/SI702KkWrD8?rel=0"
+    },
+    {
+      id: "yt-live-3",
+      title: "The Lucy Show",
+      meta: "Playlist YouTube",
+      desc: "Classicos de comedia com Lucille Ball.",
+      thumb: "https://i.postimg.cc/HWQKLj5V/The-lucy-show.jpg",
+      embedUrl: "https://www.youtube.com/embed/videoseries?list=PLFcTeSnrf5sheVQA7KnpPjtqd901-MWIc&rel=0"
+    },
+    {
+      id: "yt-live-4",
+      title: "Familia Buscape",
+      meta: "Playlist YouTube",
+      desc: "Classicos de comedia no YouTube.",
+      thumb: "https://i.postimg.cc/4ybF2FZj/The-beverly-hillbillies.jpg",
+      embedUrl: "https://www.youtube.com/embed/videoseries?list=PLUA9kG1DciUxRvbTCTuW83ghFA8il51t4&rel=0"
+    },
+    {
+      id: "yt-live-5",
+      title: "Bonanza",
+      meta: "Playlist YouTube",
+      desc: "Faroeste classico no YouTube.",
+      thumb: "https://i.postimg.cc/LXPWL8W4/Bonanza.jpg",
+      embedUrl: "https://www.youtube.com/embed/videoseries?list=PLGiPygaAhaIKve5seNM4vgfU0Owjz6VoY&rel=0"
+    }
+  ];
+
+  var roletaSlots = [
+    {
+      tag: "AD • PATROCINADOR",
+      title: "Visual National",
+      meta: "Publicidade • Loja Oficial",
+      desc: "Estilo e conforto nas pecas da Visual National.",
+      img: "https://i.postimg.cc/dVLGLhCg/IMG-9654.jpg",
+      ctaText: "Ver Loja",
+      url: "https://reserva.ink/glvisualnational",
+      item: null
+    },
+    {
+      tag: "AD • ANUNCIE AQUI",
+      title: "Anuncie na Plus+",
+      meta: "Espaco de Ads • Novo Dominio",
+      desc: "Divulgue sua marca ou produto na roleta do Plus+.",
+      img: "https://i.postimg.cc/yN37MSRy/P-ster-das-assinaturas-Plus.jpg",
+      ctaText: "Anunciar",
+      url: "https://wa.me/5551999999999?text=Ola!%20Quero%20anunciar%20na%20roleta%20do%20Plus%2B",
+      item: null
+    },
+    {
+      tag: "PLAYLIST YOUTUBE",
+      title: youtubeCatalog[0].title,
+      meta: youtubeCatalog[0].meta,
+      desc: youtubeCatalog[0].desc,
+      img: youtubeCatalog[0].thumb,
+      ctaText: "Assistir",
+      url: null,
+      item: youtubeCatalog[0]
+    },
+    {
+      tag: "CLASSICO YOUTUBE",
+      title: youtubeCatalog[1].title,
+      meta: youtubeCatalog[1].meta,
+      desc: youtubeCatalog[1].desc,
+      img: youtubeCatalog[1].thumb,
+      ctaText: "Assistir",
+      url: null,
+      item: youtubeCatalog[1]
+    }
+  ];
+
+  var classixVideos = [];
+  var uploadsPlaylistId = "";
+  var nextPageToken = "";
+  var isLoadingClassix = false;
+  var roletaIdx = 0;
+  var selectedItem = null;
+
+  function getSavedIds() {
+    try {
+      var raw = localStorage.getItem("plus_n3ds_list");
+      var parsed = raw ? JSON.parse(raw) : [];
+      return parsed instanceof Array ? parsed : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveIds(ids) {
+    try {
+      localStorage.setItem("plus_n3ds_list", JSON.stringify(ids));
+    } catch (e) {}
+  }
+
+  function findItemById(id) {
+    var i;
+    for (i = 0; i < youtubeCatalog.length; i++) {
+      if (youtubeCatalog[i].id === id) return youtubeCatalog[i];
+    }
+    for (i = 0; i < classixVideos.length; i++) {
+      if (classixVideos[i].id === id) return classixVideos[i];
+    }
+    return null;
+  }
+
+  function toggleSaved(id) {
+    var ids = getSavedIds();
+    var idx = ids.indexOf(id);
+    if (idx > -1) {
+      ids.splice(idx, 1);
+    } else {
+      ids.push(id);
+    }
+    saveIds(ids);
+    renderPlaylists();
+    renderClassixList();
+    renderSavedList();
+  }
+
+  function openDetail(item) {
+    if (!item) return;
+    selectedItem = item;
+    document.getElementById("modalThumb").src = item.thumb;
+    document.getElementById("modalTitle").textContent = item.title;
+    document.getElementById("modalDesc").textContent = item.desc || item.meta || "";
+    document.getElementById("detailModal").style.display = "block";
+  }
+
+  function openPlayer(item) {
+    if (!item || !item.embedUrl) return;
+    document.getElementById("detailModal").style.display = "none";
+    document.getElementById("playerTitle").textContent = item.title;
+    document.getElementById("playerFrame").src = item.embedUrl;
+    document.getElementById("playerModal").style.display = "block";
+  }
+
+  function closePlayer() {
+    document.getElementById("playerFrame").src = "";
+    document.getElementById("playerModal").style.display = "none";
+  }
+
+  function createCard(item) {
+    var ids = getSavedIds();
+    var isSaved = ids.indexOf(item.id) > -1;
+
+    var card = document.createElement("div");
+    card.className = "card-3ds";
+
+    var img = document.createElement("img");
+    img.src = item.thumb;
+    img.alt = item.title;
+
+    var title = document.createElement("div");
+    title.className = "card-title";
+    title.textContent = item.title;
+
+    var meta = document.createElement("div");
+    meta.className = "card-meta";
+    meta.textContent = item.meta || "YouTube";
+
+    var btns = document.createElement("div");
+    btns.className = "card-btns";
+
+    var btnWatch = document.createElement("button");
+    btnWatch.type = "button";
+    btnWatch.className = "btn-n3ds";
+    btnWatch.textContent = "Ver";
+    btnWatch.onclick = function () {
+      openDetail(item);
+    };
+
+    var btnSave = document.createElement("button");
+    btnSave.type = "button";
+    btnSave.className = "btn-sec";
+    btnSave.textContent = isSaved ? "Salvo" : "+ Lista";
+    btnSave.onclick = function () {
+      toggleSaved(item.id);
+    };
+
+    btns.appendChild(btnWatch);
+    btns.appendChild(btnSave);
+
+    card.appendChild(img);
+    card.appendChild(title);
+    card.appendChild(meta);
+    card.appendChild(btns);
+    return card;
+  }
+
+  function renderPlaylists() {
+    var box = document.getElementById("gridPlaylists");
+    box.innerHTML = "";
+    var i;
+    for (i = 0; i < youtubeCatalog.length; i++) {
+      box.appendChild(createCard(youtubeCatalog[i]));
+    }
+  }
+
+  function renderClassixList() {
+    var box = document.getElementById("gridClassix");
+    box.innerHTML = "";
+    var i;
+    for (i = 0; i < classixVideos.length; i++) {
+      box.appendChild(createCard(classixVideos[i]));
+    }
+  }
+
+  function renderSavedList() {
+    var box = document.getElementById("gridLista");
+    box.innerHTML = "";
+    var ids = getSavedIds();
+    var i;
+    for (i = 0; i < ids.length; i++) {
+      var found = findItemById(ids[i]);
+      if (found) {
+        box.appendChild(createCard(found));
+      }
+    }
+    if (!box.children.length) {
+      var empty = document.createElement("div");
+      empty.className = "status-msg";
+      empty.textContent = "Nenhum item salvo na lista.";
+      box.appendChild(empty);
+    }
+  }
+
+  function renderRoleta() {
+    var slot = roletaSlots[roletaIdx];
+    if (!slot) return;
+    document.getElementById("roletaTag").textContent = slot.tag;
+    document.getElementById("roletaImg").src = slot.img;
+    document.getElementById("roletaTitle").textContent = slot.title;
+    document.getElementById("roletaMeta").textContent = slot.meta;
+    document.getElementById("roletaDesc").textContent = slot.desc;
+    document.getElementById("roletaCounter").textContent = (roletaIdx + 1) + "/" + roletaSlots.length;
+
+    var cta = document.getElementById("roletaCtaLink");
+    cta.textContent = slot.ctaText || "Abrir";
+    if (slot.item) {
+      cta.href = "#player";
+      cta.removeAttribute("target");
+      cta.onclick = function (ev) {
+        ev.preventDefault();
+        openPlayer(slot.item);
+      };
+    } else {
+      cta.href = slot.url || "#";
+      cta.setAttribute("target", "_blank");
+      cta.onclick = null;
+    }
+  }
+
+  function loadClassixPage() {
+    if (isLoadingClassix || !YT_API_KEY) return;
+    isLoadingClassix = true;
+    var statusEl = document.getElementById("classixStatus");
+    var moreBtn = document.getElementById("btnMoreClassix");
+    statusEl.textContent = "Carregando Classix...";
+
+    var finishError = function (msg) {
+      statusEl.textContent = msg;
+      isLoadingClassix = false;
+    };
+
+    var fetchPlaylistItems = function (plId) {
+      var url = "https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=12&playlistId=" +
+        encodeURIComponent(plId) + "&key=" + encodeURIComponent(YT_API_KEY);
+      if (nextPageToken) {
+        url += "&pageToken=" + encodeURIComponent(nextPageToken);
+      }
+
+      fetch(url)
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          if (!data || !data.items) {
+            finishError("Sem videos do canal Classix.");
+            return;
+          }
+          nextPageToken = data.nextPageToken || "";
+          var i;
+          for (i = 0; i < data.items.length; i++) {
+            var sn = data.items[i].snippet || {};
+            var vid = sn.resourceId && sn.resourceId.videoId;
+            if (!vid) continue;
+            var thumbs = sn.thumbnails || {};
+            var thumb = (thumbs.medium && thumbs.medium.url) ||
+              (thumbs.default && thumbs.default.url) ||
+              "https://i.ytimg.com/vi/" + vid + "/mqdefault.jpg";
+
+            classixVideos.push({
+              id: "yt-" + vid,
+              title: sn.title || "Classico",
+              meta: "Canal Classix • YouTube",
+              desc: sn.description || "Video do canal Classix no YouTube.",
+              thumb: thumb,
+              embedUrl: "https://www.youtube.com/embed/" + vid + "?rel=0"
+            });
+          }
+          renderClassixList();
+          statusEl.textContent = "";
+          moreBtn.style.display = nextPageToken ? "inline-block" : "none";
+          isLoadingClassix = false;
+        })
+        .catch(function () {
+          finishError("Erro ao conectar ao YouTube.");
+        });
+    };
+
+    if (uploadsPlaylistId) {
+      fetchPlaylistItems(uploadsPlaylistId);
+      return;
+    }
+
+    var chUrl = "https://www.googleapis.com/youtube/v3/channels?part=contentDetails&forHandle=" +
+      encodeURIComponent(CLASSIX_HANDLE) + "&key=" + encodeURIComponent(YT_API_KEY);
+
+    fetch(chUrl)
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        var pl = data && data.items && data.items[0] &&
+          data.items[0].contentDetails &&
+          data.items[0].contentDetails.relatedPlaylists &&
+          data.items[0].contentDetails.relatedPlaylists.uploads;
+        if (!pl) {
+          finishError("Canal Classix nao encontrado.");
+          return;
+        }
+        uploadsPlaylistId = pl;
+        fetchPlaylistItems(uploadsPlaylistId);
+      })
+      .catch(function () {
+        finishError("Erro ao buscar canal Classix.");
+      });
+  }
+
+  function setTab(tabName) {
+    var navHome = document.getElementById("navHome");
+    var navClassix = document.getElementById("navClassix");
+    var navLista = document.getElementById("navLista");
+    navHome.className = tabName === "home" ? "active" : "";
+    navClassix.className = tabName === "classix" ? "active" : "";
+    navLista.className = tabName === "lista" ? "active" : "";
+
+    document.getElementById("roletaBox").style.display = tabName === "home" ? "block" : "none";
+    document.getElementById("secPlaylists").style.display = tabName === "home" ? "block" : "none";
+    document.getElementById("secClassix").style.display = (tabName === "home" || tabName === "classix") ? "block" : "none";
+    document.getElementById("secLista").style.display = tabName === "lista" ? "block" : "none";
+
+    if (tabName === "lista") {
+      renderSavedList();
+    }
+    window.scrollTo(0, 0);
+  }
+
+  document.getElementById("btnRoletaPrev").onclick = function () {
+    roletaIdx = (roletaIdx - 1 + roletaSlots.length) % roletaSlots.length;
+    renderRoleta();
+  };
+
+  document.getElementById("btnRoletaNext").onclick = function () {
+    roletaIdx = (roletaIdx + 1) % roletaSlots.length;
+    renderRoleta();
+  };
+
+  document.getElementById("btnMoreClassix").onclick = function () {
+    loadClassixPage();
+  };
+
+  document.getElementById("btnPlayModal").onclick = function () {
+    openPlayer(selectedItem);
+  };
+
+  document.getElementById("btnCloseModal").onclick = function () {
+    document.getElementById("detailModal").style.display = "none";
+  };
+
+  document.getElementById("btnClosePlayer").onclick = function () {
+    closePlayer();
+  };
+
+  document.getElementById("navHome").onclick = function () {
+    setTab("home");
+  };
+
+  document.getElementById("navClassix").onclick = function () {
+    setTab("classix");
+  };
+
+  document.getElementById("navLista").onclick = function () {
+    setTab("lista");
+  };
+
+  renderRoleta();
+  renderPlaylists();
+  loadClassixPage();
+})();
+</script>
+</body>
+</html>
